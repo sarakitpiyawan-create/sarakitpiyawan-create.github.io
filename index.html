@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piyawan Sarakit Veselov — Field Notes to Roadmaps</title>
+<meta name="description" content="Piyawan Sarakit Veselov — biology researcher turned project management & digital marketing apprentice. Portfolio for the Google Apprenticeship / Claude Corps Fellowship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F0E3;
+    --paper-2:#ECE5D2;
+    --ink:#20302A;
+    --ink-2:#16211C;
+    --moss:#3F5A45;
+    --gold:#B5842C;
+    --clay:#9C4A34;
+    --line:#CBBC9B;
+    --line-dark:#3C4A41;
+    --cream:#FBF8F0;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    margin:0;
+  }
+  a{color:inherit;}
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.04em;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ---------- Tag / eyebrow (signature element) ---------- */
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:4px 10px 5px;
+    border:1px solid currentColor;
+    border-radius:2px;
+    transform:rotate(-1deg);
+  }
+  .tag::before{
+    content:"◈";
+    font-size:10px;
+  }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:clamp(28px,3.4vw,38px);
+  }
+  .section-head .tag{color:var(--clay);}
+
+  /* ---------- Vein divider ---------- */
+  .vein{
+    width:100%;
+    height:28px;
+    display:block;
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    background:var(--ink-2);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+    padding:96px 0 120px;
+  }
+  header.hero .leafmark{
+    position:absolute;
+    right:-8%;
+    top:-10%;
+    width:640px;
+    max-width:70vw;
+    opacity:.16;
+    pointer-events:none;
+  }
+  header.hero .wrap{position:relative;z-index:2;}
+  .hero-eyebrow{
+    color:var(--gold);
+    margin-bottom:26px;
+  }
+  header.hero h1{
+    font-size:clamp(42px,7vw,78px);
+    line-height:1.02;
+    max-width:14ch;
+    font-weight:450;
+    color:var(--cream);
+  }
+  header.hero .role{
+    margin-top:18px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:14px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#C9BFA2;
+  }
+  header.hero .lede{
+    margin-top:28px;
+    max-width:56ch;
+    font-size:19px;
+    color:#DAD3BE;
+  }
+  .contact-strip{
+    margin-top:44px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 14px;
+  }
+  .contact-strip a{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    color:var(--ink-2);
+    background:var(--cream);
+    padding:10px 16px;
+    border-radius:2px;
+    border:1px solid var(--cream);
+    transition:background .15s ease, color .15s ease;
+  }
+  .contact-strip a.ghost{
+    background:transparent;
+    color:var(--cream);
+  }
+  .contact-strip a:hover{
+    background:var(--gold);
+    border-color:var(--gold);
+    color:var(--ink-2);
+  }
+  .contact-strip a.ghost:hover{color:var(--ink-2);}
+
+  /* ---------- About ---------- */
+  section.about{padding:96px 0 40px;}
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:60px;
+    align-items:start;
+  }
+  .about-grid p{
+    font-size:18px;
+    max-width:56ch;
+  }
+  .about-grid .pull{
+    border-left:2px solid var(--clay);
+    padding-left:22px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:21px;
+    line-height:1.5;
+    color:var(--moss);
+  }
+
+  /* ---------- Toolkit ---------- */
+  section.toolkit{padding:60px 0;}
+  .toolkit-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .toolkit-card{
+    background:var(--paper);
+    padding:32px 28px;
+  }
+  .toolkit-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--gold);
+    margin-bottom:14px;
+    display:block;
+  }
+  .toolkit-card h3{
+    font-size:21px;
+    margin-bottom:16px;
+    color:var(--ink);
+  }
+  .toolkit-card ul{
+    list-style:none;
+    margin:0;padding:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .toolkit-card li{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:5px 10px;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:2px;
+  }
+
+  /* ---------- Featured research ---------- */
+  section.research{padding:60px 0;}
+  .specimen-card{
+    background:var(--ink-2);
+    color:var(--cream);
+    border-radius:3px;
+    padding:44px 40px;
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:36px;
+    position:relative;
+    overflow:hidden;
+  }
+  .specimen-card .ring{
+    align-self:start;
+  }
+  .specimen-card h3{
+    color:var(--cream);
+    font-size:26px;
+    max-width:32ch;
+  }
+  .specimen-card .cite{
+    margin-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:#B7AF97;
+  }
+  .specimen-card p.desc{
+    margin-top:18px;
+    max-width:60ch;
+    color:#DAD3BE;
+    font-size:16px;
+  }
+  .specimen-card .btn{
+    margin-top:24px;
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    text-decoration:none;
+    color:var(--ink-2);
+    background:var(--gold);
+    padding:11px 18px;
+    border-radius:2px;
+  }
+  .specimen-card .role-badge{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.1em;
+    color:var(--gold);
+    border:1px solid var(--gold);
+    padding:3px 9px;
+    border-radius:2px;
+  }
+
+  /* ---------- Field log / experience timeline ---------- */
+  section.log{padding:70px 0;}
+  .timeline{
+    position:relative;
+    margin-top:10px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:52px;
+    top:8px;
+    bottom:8px;
+    width:1px;
+    background:var(--line);
+  }
+  .entry{
+    display:grid;
+    grid-template-columns:104px 1fr;
+    gap:24px;
+    padding:30px 0;
+    border-bottom:1px solid var(--line);
+    position:relative;
+  }
+  .entry:last-child{border-bottom:none;}
+  .entry .ringtag{
+    position:relative;
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-end;
+  }
+  .entry .ringtag .dot{
+    position:absolute;
+    left:48px;
+    top:6px;
+    width:9px;height:9px;
+    border-radius:50%;
+    background:var(--clay);
+    border:2px solid var(--paper);
+    box-shadow:0 0 0 1px var(--clay);
+  }
+  .entry .ringtag span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--clay);
+  }
+  .entry .when{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--moss);
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    margin-bottom:6px;
+  }
+  .entry h3{
+    font-size:22px;
+    font-weight:450;
+  }
+  .entry .org{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    color:var(--clay);
+    margin-top:2px;
+    margin-bottom:14px;
+  }
+  .entry ul{
+    margin:0;
+    padding-left:18px;
+    max-width:66ch;
+  }
+  .entry li{margin-bottom:6px;font-size:15.5px;}
+
+  /* ---------- Education & certs ---------- */
+  section.edu{padding:60px 0;}
+  .edu-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  .edu-card{
+    border:1px solid var(--line);
+    padding:28px;
+    background:var(--cream);
+  }
+  .edu-card .deg{
+    font-family:'Fraunces',serif;
+    font-size:22px;
+  }
+  .edu-card .school{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--moss);
+    margin-top:8px;
+  }
+  .edu-card .gpa{
+    margin-top:14px;
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    background:var(--paper-2);
+    padding:4px 9px;
+    border-radius:2px;
+  }
+  .cert-list{list-style:none;margin:0;padding:0;}
+  .cert-list li{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+    display:flex;
+    gap:10px;
+    align-items:baseline;
+  }
+  .cert-list li:first-child{padding-top:0;}
+  .cert-list a{color:var(--clay);text-decoration:underline;text-underline-offset:3px;}
+  .cert-list .idx{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+
+  /* ---------- Video ---------- */
+  section.video{
+    background:var(--ink-2);
+    color:var(--cream);
+    padding:90px 0 100px;
+  }
+  section.video .section-head .tag{color:var(--gold);border-color:var(--gold);}
+  section.video .section-head h2{color:var(--cream);}
+  section.video p.intro{
+    color:#DAD3BE;
+    max-width:56ch;
+    margin-bottom:34px;
+    font-size:16px;
+  }
+  .frame{
+    position:relative;
+    padding-top:56.25%;
+    background:#000;
+    border:1px solid var(--line-dark);
+    max-width:820px;
+  }
+  .frame iframe{
+    position:absolute;inset:0;width:100%;height:100%;border:0;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:64px 0 48px;
+    border-top:1px solid var(--line);
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:24px;
+    align-items:flex-end;
+  }
+  footer h2{font-size:26px;}
+  footer .contact-strip a{
+    background:var(--paper-2);
+    color:var(--ink);
+    border-color:var(--line);
+  }
+  footer .contact-strip a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink-2);}
+  footer .fine{
+    margin-top:36px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px;
+    color:var(--moss);
+    letter-spacing:.03em;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(14px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .about-grid{grid-template-columns:1fr;gap:28px;}
+    .toolkit-grid{grid-template-columns:1fr;}
+    .specimen-card{grid-template-columns:1fr;padding:32px 24px;}
+    .edu-grid{grid-template-columns:1fr;}
+    .entry{grid-template-columns:56px 1fr;gap:14px;}
+    .timeline::before{left:26px;}
+    .entry .ringtag .dot{left:22px;}
+    .entry .ringtag span{display:none;}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px;}
+    header.hero{padding:72px 0 84px;}
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="leafmark" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M200 20 C260 120 340 160 360 260 C380 360 300 460 200 480 C100 460 20 360 40 260 C60 160 140 120 200 20Z" stroke="#B5842C" stroke-width="1.2"/>
+    <path d="M200 30 L200 470" stroke="#B5842C" stroke-width="1"/>
+    <path d="M200 90 L140 150 M200 90 L260 150" stroke="#B5842C" stroke-width="0.8"/>
+    <path d="M200 160 L120 230 M200 160 L280 230" stroke="#B5842C" stroke-width="0.8"/>
+    <path d="M200 230 L110 300 M200 230 L290 300" stroke="#B5842C" stroke-width="0.8"/>
+    <path d="M200 300 L120 370 M200 300 L280 370" stroke="#B5842C" stroke-width="0.8"/>
+    <path d="M200 370 L140 420 M200 370 L260 420" stroke="#B5842C" stroke-width="0.8"/>
+  </svg>
+  <div class="wrap">
+    <div class="tag hero-eyebrow">Field Notes → Roadmaps</div>
+    <h1>Piyawan Sarakit Veselov</h1>
+    <div class="role">Aspiring Digital Marketing &amp; Project Management Professional</div>
+    <p class="lede">Trained as a biologist to observe closely, document precisely, and follow protocol under pressure — now bringing that same discipline to project plans, stakeholders, and campaigns as a Google Apprenticeship candidate.</p>
+    <div class="contact-strip">
+      <a href="mailto:sarakitpiyawan@gmail.com">sarakitpiyawan@gmail.com</a>
+      <a href="tel:2409408418">240-940-8418</a>
+      <a class="ghost" href="#" id="linkedin-link">LinkedIn ↗</a>
+      <a class="ghost" href="https://youtu.be/JX8abLWmcf4?si=Iv6AC_pbnXfZ_RzQ" target="_blank" rel="noopener">Watch intro video ▸</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="about reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 00 — About</span>
+        <h2>A field researcher's eye, redirected</h2>
+      </div>
+      <div class="about-grid">
+        <p>Piyawan is a positive, collaborative, and polite professional pivoting into digital marketing, carrying transferable skills from research, education, and hospitality into the Google Project Management Certificate track. She brings genuine curiosity and a proactive, eager-to-learn approach to every new apprenticeship, classroom, and client she meets.</p>
+        <p class="pull">Whatever the setting — a greenhouse, a classroom, a dining room — the habit is the same: watch closely, plan carefully, and follow through.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolkit reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 01 — Toolkit</span>
+        <h2>What she works with</h2>
+      </div>
+      <div class="toolkit-grid">
+        <div class="toolkit-card">
+          <span class="num">01 / Digital Tools &amp; Software</span>
+          <h3>Instruments</h3>
+          <ul>
+            <li>Google Workspace</li>
+            <li>Microsoft Office Suite</li>
+            <li>Insta360</li>
+            <li>Photoshop</li>
+            <li>Video &amp; Audio Editing</li>
+          </ul>
+        </div>
+        <div class="toolkit-card">
+          <span class="num">02 / Project Management</span>
+          <h3>Method</h3>
+          <ul>
+            <li>Agile Methodologies</li>
+            <li>Project Planning</li>
+            <li>Gantt &amp; RACI Charts</li>
+            <li>Risk Management</li>
+            <li>Stakeholder Communication</li>
+            <li>Budget Management</li>
+          </ul>
+        </div>
+        <div class="toolkit-card">
+          <span class="num">03 / Interpersonal</span>
+          <h3>Field manner</h3>
+          <ul>
+            <li>Team Leadership &amp; Mentoring</li>
+            <li>Client Relations</li>
+            <li>Problem Solving</li>
+            <li>Adaptability</li>
+            <li>Written &amp; Oral Communication</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="research reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 02 — Published Research</span>
+        <h2>Before the pivot, the fieldwork</h2>
+      </div>
+      <div class="specimen-card">
+        <svg class="ring" width="86" height="86" viewBox="0 0 86 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="43" cy="43" r="40" stroke="#B5842C" stroke-width="1"/>
+          <circle cx="43" cy="43" r="30" stroke="#B5842C" stroke-width="1"/>
+          <circle cx="43" cy="43" r="19" stroke="#B5842C" stroke-width="1"/>
+          <circle cx="43" cy="43" r="4" fill="#B5842C"/>
+        </svg>
+        <div>
+          <span class="role-badge">Data Analysis Contributor</span>
+          <h3>Cytogenetic characterization of <em>Guaiacum officinale</em>: chromosome number and conservation management</h3>
+          <div class="cite mono">Pikulthong et al. 2025 · Biodiversitas Journal of Biological Diversity 26: 5468–5475</div>
+          <p class="desc">The first cytogenetic study of <em>Guaiacum officinale</em> (lignum vitae), an endangered Caribbean hardwood. The team examined root-tip and flower-bud samples to establish the species' diploid chromosome count, giving future conservation work a solid baseline to build on. Piyawan contributed to the data analysis behind these findings.</p>
+          <a class="btn" href="https://www.researchgate.net/publication/400728305_Cytogenetic_characterization_of_Guaiacum_officinale_chromosome_number_and_conservation_management" target="_blank" rel="noopener">Read the paper on ResearchGate ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="log reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 03 — Field Log</span>
+        <h2>How the experience grew, ring by ring</h2>
+      </div>
+      <div class="timeline">
+
+        <article class="entry">
+          <div class="ringtag"><div class="dot"></div><span>01</span></div>
+          <div>
+            <div class="when">Dec 2017 – May 2018</div>
+            <h3>Research Assistant</h3>
+            <div class="org">Suan Sunandha Rajabhat University</div>
+            <ul>
+              <li>Analyzed project needs and collaborated with a department director to design and execute scientific experiments.</li>
+              <li>Collected and analyzed complex experimental data to identify trends and ensure accuracy, contributing directly to multiple research projects.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="ringtag"><div class="dot"></div><span>02</span></div>
+          <div>
+            <div class="when">Oct 2018 – Oct 2021</div>
+            <h3>Teacher Assistant, Regular &amp; Preschool</h3>
+            <div class="org">SkyRocket — The English Space For Kids</div>
+            <ul>
+              <li>Managed a class of 15 students using an early-childhood development program to support toddlers' care and learning.</li>
+              <li>Designed lesson plans for class sizes of 15–20 students across 5 teachers, and sourced materials.</li>
+              <li>Supported a team of teachers and international staff, keeping operations and lesson delivery on schedule.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="ringtag"><div class="dot"></div><span>03</span></div>
+          <div>
+            <div class="when">Nov 2021 – Nov 2023</div>
+            <h3>Child Care Specialist</h3>
+            <div class="org">Au Pair</div>
+            <ul>
+              <li>Scheduled and managed transportation for 5 daily activities for a family of 3, ensuring on-time arrivals.</li>
+              <li>Improved oral, writing, reading, and problem-solving skills through personalized language and practical-skills coaching.</li>
+              <li>Implemented daily health and hygiene routines, reaching 80% compliance on scheduled check-ins and earning positive feedback from the family.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="ringtag"><div class="dot"></div><span>04</span></div>
+          <div>
+            <div class="when">Feb 2024 – Sep 2024</div>
+            <h3>Customer Service</h3>
+            <div class="org">Phattra Thai Restaurant</div>
+            <ul>
+              <li>Enhanced customer satisfaction by de-escalating and resolving complex client issues, earning recognition from senior management.</li>
+              <li>Maintained strict adherence to FDA regulations, ensuring allergen-free service.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="entry">
+          <div class="ringtag"><div class="dot"></div><span>05</span></div>
+          <div>
+            <div class="when">Apr 2025 – Present</div>
+            <h3>Teacher</h3>
+            <div class="org">Children's Courtyard</div>
+            <ul>
+              <li>Teaches groups of 11 kids, designs educational activities, and adheres to federal regulations and accreditations.</li>
+              <li>Developed and executed 7+ unique content plans and engaging activities for a diverse audience, managing all material sourcing and preparation.</li>
+              <li>Managed and resolved 15+ incidents, de-escalating aggressive behavior and logging reports for records and parents.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="edu reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 04 — Education &amp; Certification</span>
+        <h2>Credentials on file</h2>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="deg">B.S. in Biology</div>
+          <div class="school mono">Suan Sunandha Rajabhat University</div>
+          <span class="gpa">GPA 3.52</span>
+        </div>
+        <ul class="cert-list">
+          <li><span class="idx mono">01</span> <a href="https://coursera.org/share/6d51f2f88f681102e334a5cc72dec52a" target="_blank" rel="noopener">Google Project Management: Professional Certificate ↗</a></li>
+          <li><span class="idx mono">02</span> Practical First Aid and CPR</li>
+          <li><span class="idx mono">03</span> Child Care Facility Rules and Regulations</li>
+          <li><span class="idx mono">04</span> Health &amp; Safety and Nutrition</li>
+          <li><span class="idx mono">05</span> Early Literacy for Children, Age Birth Through Three</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="video reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Fig. 05 — Watch</span>
+        <h2>Hear it from her directly</h2>
+      </div>
+      <p class="intro">A short introduction, in her own words.</p>
+      <div class="frame">
+        <iframe src="https://www.youtube.com/embed/JX8abLWmcf4" title="Piyawan Sarakit Veselov — Introduction" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Let's talk.</h2>
+        <div class="contact-strip">
+          <a href="mailto:sarakitpiyawan@gmail.com">sarakitpiyawan@gmail.com</a>
+          <a href="tel:2409408418">240-940-8418</a>
+          <a href="#" id="linkedin-link-footer">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+    <div class="fine">© <span id="year"></span> Piyawan Sarakit Veselov · Built for the Google Apprenticeship / Claude Corps Fellowship application.</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.12});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+
+</body>
+</html>
